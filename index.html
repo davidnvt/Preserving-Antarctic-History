@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Preserving Antarctic History | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --accent: #2c6e5c;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+        }
+        body { font-family: 'Inter', sans-serif; background: #eef2f9; height: 100vh; overflow: hidden; font-size: 0.8rem; color: #1e2f3c; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 50%; background: #fff; overflow-y: auto; padding: 1.6rem 1.8rem; border-right: 1px solid var(--border-light); }
+        .quiz-section { width: 50%; background: #f8fafd; overflow-y: auto; padding: 1.6rem 1.5rem; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.4rem; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.7rem; color: #1e5f7a; text-decoration: none; margin-bottom: 1rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 0.3rem 0 0.8rem; }
+        .badge-passage { background: #eef2fa; padding: 5px 12px; border-radius: 60px; font-size: 0.65rem; font-weight: 500; color: #2c5a6e; }
+        p { font-family: 'Merriweather', serif; font-size: 0.75rem; line-height: 1.65; margin-bottom: 0.9rem; text-align: justify; }
+        .section-letter { font-weight: 800; font-family: 'Inter', sans-serif; color: #2c6e5c; background: #eaf8f2; display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 0.7rem; margin-right: 8px; }
+        .quiz-card { background: var(--quiz-bg); border-radius: 22px; margin-bottom: 24px; padding: 1.1rem 1.3rem; box-shadow: 0 8px 20px rgba(0,0,0,0.04); border: 1px solid #eef2f8; }
+        .section-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.8rem; color: #1f3e48; border-left: 4px solid var(--accent); padding-left: 10px; }
+        .match-item { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+        .match-q { width: 28px; font-weight: 700; font-size: 0.8rem; }
+        .match-text { flex: 1; font-size: 0.73rem; line-height: 1.4; }
+        .match-select { width: 90px; padding: 6px 4px; border-radius: 40px; border: 1px solid #cbd5e1; background: white; font-size: 0.7rem; font-weight: 500; cursor: pointer; }
+        .checkbox-group { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 0; align-items: center; }
+        .checkbox-option { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; background: #f8fafc; padding: 5px 12px; border-radius: 40px; border: 1px solid #e2e8f0; }
+        .checkbox-option input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--accent); margin: 0; }
+        .summary-text { font-size: 0.73rem; line-height: 1.6; background: #fefdf7; padding: 12px; border-radius: 18px; margin: 10px 0; }
+        .summary-gap { display: inline-block; margin: 0 6px; vertical-align: middle; }
+        .summary-gap input { width: 110px; padding: 5px 8px; font-size: 0.7rem; border-radius: 40px; border: 1.5px solid #d0dae5; text-align: center; background: white; font-weight: 500; }
+        .btn-submit { background: var(--accent); color: white; border: none; padding: 10px 18px; border-radius: 44px; font-weight: 700; font-size: 0.75rem; cursor: pointer; width: 100%; transition: 0.2s; margin-top: 12px; }
+        .btn-submit:hover { background: #1e5a48; transform: scale(0.98); }
+        .score-area { background: linear-gradient(105deg, #1f3e48, #17323b); border-radius: 40px; padding: 10px 18px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.8rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 5px 14px; cursor: pointer; font-size: 0.7rem; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); }
+        .explanation-box { background: #eef2f9; border-radius: 16px; padding: 10px 14px; font-size: 0.7rem; margin-top: 10px; border-left: 4px solid var(--accent); display: none; line-height: 1.45; }
+        .explanation-box.show { display: block; }
+        .word-detail { background: #fff2df; border-radius: 12px; padding: 5px 10px; margin-top: 6px; font-size: 0.65rem; }
+        .warning-text { font-size: 0.65rem; color: #b45309; margin-top: 5px; }
+        @media (max-width: 950px) { body { overflow: auto; height: auto; } .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE -->
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-hard-hat"></i> Preserving Antarctic History<br><span style="font-size:0.85rem; font-style:italic;">Protecting early buildings in Antarctica</span></h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 9 paragraphs (A–I)</span>
+            </div>
+        </div>
+        <!-- Nội dung Passage A-I -->
+        <p><strong class="section-letter">A.</strong> Few people conjuring up the 'most comfortable dwelling place imaginable' are likely to picture a wooden shelter on an island off the coldest continent on Earth. But that's how Antarctic explorer Robert Falcon Scott described the hut at Cape Evans on Ross Island that was the base for his 1910-13 expedition. The hut is nestled below a small hill on a long stretch of black sand. In 2011, it looked like a building site, but now, seals lie on the ice in front of the newly restored structure and sun reflects off the cliffs of the nearby glacier.</p>
+        <p><strong class="section-letter">B.</strong> The New Zealand Antarctic Heritage Trust (NZAHT) and its team of conservation workers recently announced the completion of 10 years of intensive work to save three historic buildings on Ross Island. As well as the hut at Cape Evans, it has worked on the Discovery Hut from Scott's 1901-04 expedition at Hut Point, and the hut at Cape Royds, built for Ernest Shackleton's 1907-09 expedition. When work began, many of the artefacts were temporarily removed while carpenters from the team of conservation workers repaired the walls, floors and roof. In Scott's 'zone of command' was the table where team member Edward Wilson made his enduring biological and botanical illustrations. In a dark corner nearby, Edward Atkinson had once incubated his moulds and parasites. Of particular interest is the small workbench and array of test tubes, sample jars and Bunsen burner stands of biologist Edward Nelson, lit by sunshine through a dusty window. This was where the young scientist preserved marine specimens as part of his search for new species and an understanding of the Antarctic food chain.</p>
+        <p><strong class="section-letter">C.</strong> The NZAHT executive director Nigel Watson describes the three restored huts as 'fantastic remnants of humans' first contact with the continent'. The idea for the birth of the conservation project, he says, 'was the fact that we were in great danger of losing them'. When the on-site work began in 2004, snow and ice were building up around, under and sometimes inside the huts, damaging the structures and threatening their contents. 'We now have three buildings that are structurally sound and watertight with a very different feel - they are drier and lighter and the humidity is reduced. It's a much better environment for the collection.'</p>
+        <p><strong class="section-letter">D.</strong> As well as heritage carpenters, the NZAHT team on Ross Island has included experts in textile, paper and metal conservation: in total, 62 experts from 11 countries have visited Antarctica to work on the project, often spending a whole summer on-site, sleeping in tents and popping 25km back to Scott Base for the occasional shower. 'It became known as the most exciting conservation project in the world,' says Watson, 'so it attracted top heritage conservation talent.'</p>
+        <p><strong class="section-letter">E.</strong> Some of the most exciting discoveries were three intact crates of 'Mackinlay's Rare Old Highland Malt Whisky' found encased in ice beneath Shackleton's hut, a paper notebook that belonged to surgeon, zoologist and photographer George Murray Levick found buried in dirt at Cape Evans and a small box of 22 cellulose nitrate negatives waiting to be developed into photographs found in Herbert Ponting's darkroom. But most of the 18,202 items catalogued and conserved are more mundane: food, tools, clothing and other personal items that were not precious enough to be taken home on the return voyages.</p>
+        <p><strong class="section-letter">F.</strong> The NZAHT team's conservation treatments involved thorough cleaning, followed by chemical treatment to help slow, or even reverse, the deterioration. Metal items would go through corrosion removal, followed by a chemical stabilisation treatment, then application of an oxygen and moisture barrier to prevent further corrosion. Treatment of paper items often involved washing to remove harmful acids and salts and to help reinforce the fibres so that in some cases the paper was even stronger than before.</p>
+        <p><strong class="section-letter">G.</strong> As a result of the project, the NZAHT has become the world leader in cold- climate heritage conservation and its members have been interviewed for numerous television documentaries and radio reports. 'The Ross Island huts are the jewels in the crown', says Watson, but there are other historic buildings needing attention. With logistics support from Antarctica New Zealand, programme managers Al Fastier and Lizzie Meek will be part of a small team heading to Cape Adare, an exposed site more than 700km north of Scott Base. The two Cape Adare huts, remnants of an 1898-1900 British expedition, 'are not only the first buildings on the continent', says Watson, 'but also the only example of humanity's first buildings on any continent on Earth'.</p>
+        <p><strong class="section-letter">H.</strong> The three-year restoration effort will involve construction repairs and the removal, conservation and return of about 1100 objects. Compared with the hut sites on Ross Island, which are relatively sheltered, Cape Adare is 'a very remote and challenging place to work in', says Watson. It's set among the world's biggest colony of Adélie penguins on an exposed spit of land, and it is important that they don't interrupt the functioning of the colony in any way while they are there. Lizzie Meek looks forward to the challenge. 'But I'm also looking forward to going back to the Ross Island huts and seeing them with fresh eyes. After so many years of working on them, to be able to step inside and look around to see what we have accomplished will be amazing.'</p>
+        <p><strong class="section-letter">I.</strong> If you can find your way to Antarctica, you'll need a permit to visit any of these huts, which are each in an Antarctic Specially Protected Area. But there's an easier way to see them without making the long journey: the trust has partnered with Google to offer Street View walkthroughs of each of the dwellings, available via Google Earth or through the NZAHT's website.</p>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container">
+            <!-- Questions 14-19 -->
+            <div class="quiz-card">
+                <div class="section-title">📌 Questions 14–19</div>
+                <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+                    Reading Passage has nine paragraphs, <strong>A–I</strong>. Which paragraph contains the following information?<br>
+                    Write the correct letter, <strong>A–I</strong>, in boxes 14-19 on your answer sheet.
+                </div>
+                <div id="match-14-19">
+                    <div class="match-item"><span class="match-q">14.</span><span class="match-text">a reason the early explorers left some objects behind</span><select class="match-select" data-q="14"><option value="">— Choose —</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option></select></div><div id="exp-14" class="explanation-box"></div>
+                    <div class="match-item"><span class="match-q">15.</span><span class="match-text">an explanation of how to see the huts without travelling to Antarctica</span><select class="match-select" data-q="15"><option value="">— Choose —</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option></select></div><div id="exp-15" class="explanation-box"></div>
+                    <div class="match-item"><span class="match-q">16.</span><span class="match-text">reference to the fact that Robert Falcon Scott enjoyed the time he spent living in the hut</span><select class="match-select" data-q="16"><option value="">— Choose —</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option></select></div><div id="exp-16" class="explanation-box"></div>
+                    <div class="match-item"><span class="match-q">17.</span><span class="match-text">reference to how the Ross Island project has received attention from the media</span><select class="match-select" data-q="17"><option value="">— Choose —</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option></select></div><div id="exp-17" class="explanation-box"></div>
+                    <div class="match-item"><span class="match-q">18.</span><span class="match-text">the reason the Trust decided to begin conservation work at Ross Island</span><select class="match-select" data-q="18"><option value="">— Choose —</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option></select></div><div id="exp-18" class="explanation-box"></div>
+                    <div class="match-item"><span class="match-q">19.</span><span class="match-text">a description of the process for preserving paper</span><select class="match-select" data-q="19"><option value="">— Choose —</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option></select></div><div id="exp-19" class="explanation-box"></div>
+                </div>
+            </div>
+
+            <!-- Questions 20-21 -->
+            <div class="quiz-card">
+                <div class="section-title">🔬 Questions 20 and 21</div>
+                <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:8px; font-size:0.7rem;">
+                    Which TWO research activities were carried out by Scott's expedition team?<br>
+                    Choose <strong>TWO</strong> letters, <strong>A–E</strong>.<br>
+                    Write the correct letters in boxes 20 and 21 on your answer sheet.
+                </div>
+                <div id="q20_21_container" class="checkbox-group">
+                    <label class="checkbox-option"><input type="checkbox" value="A" class="mc-check" data-set="set1"> A. collecting samples of sea life</label>
+                    <label class="checkbox-option"><input type="checkbox" value="B" class="mc-check" data-set="set1"> B. monitoring penguin behaviour</label>
+                    <label class="checkbox-option"><input type="checkbox" value="C" class="mc-check" data-set="set1"> C. studying the effects of cold on the human body</label>
+                    <label class="checkbox-option"><input type="checkbox" value="D" class="mc-check" data-set="set1"> D. keeping a record of Antarctic weather patterns</label>
+                    <label class="checkbox-option"><input type="checkbox" value="E" class="mc-check" data-set="set1"> E. drawing pictures of plants and animals</label>
+                </div>
+                <div id="warning-mc1" class="warning-text"></div>
+                <div id="exp-mc1" class="explanation-box"></div>
+            </div>
+
+            <!-- Questions 22-23 -->
+            <div class="quiz-card">
+                <div class="section-title">🛠️ Questions 22 and 23</div>
+                <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:8px; font-size:0.7rem;">
+                    Which TWO statements are true about the conservation workers on Ross Island?<br>
+                    Choose <strong>TWO</strong> letters, <strong>A–E</strong>.<br>
+                    Write the correct letters in boxes 22 and 23 on your answer sheet.
+                </div>
+                <div id="q22_23_container" class="checkbox-group">
+                    <label class="checkbox-option"><input type="checkbox" value="A" class="mc-check" data-set="set2"> A. They lived in Scott's huts while carrying out the work.</label>
+                    <label class="checkbox-option"><input type="checkbox" value="B" class="mc-check" data-set="set2"> B. They were in Antarctica for months at a time.</label>
+                    <label class="checkbox-option"><input type="checkbox" value="C" class="mc-check" data-set="set2"> C. They had previously worked together in New Zealand.</label>
+                    <label class="checkbox-option"><input type="checkbox" value="D" class="mc-check" data-set="set2"> D. They restored the contents as well as the buildings themselves.</label>
+                    <label class="checkbox-option"><input type="checkbox" value="E" class="mc-check" data-set="set2"> E. They had no access to showers at all.</label>
+                </div>
+                <div id="warning-mc2" class="warning-text"></div>
+                <div id="exp-mc2" class="explanation-box"></div>
+            </div>
+
+            <!-- Questions 24-26 (đúng theo yêu cầu) -->
+            <div class="quiz-card">
+                <div class="section-title">📝 Questions 24–26</div>
+                <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+                    Complete the summary below.<br>
+                    Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>
+                    Write your answers in boxes 24-26 on your answer sheet.
+                </div>
+                <div class="summary-text">
+                    <strong>Cape Adare</strong><br><br>
+                    Cape Adare is located several hundred kilometres north of Scott's hut.<br>
+                    The huts on Cape Adare are not as <span class="summary-gap"><input type="text" id="inp-24" placeholder="24"></span> as those on Ross Island and the workers have to be careful not to disturb the group of <span class="summary-gap"><input type="text" id="inp-25" placeholder="25"></span> living nearby.<br>
+                    Visitors to Antarctica must have a <span class="summary-gap"><input type="text" id="inp-26" placeholder="26"></span> to see the restored hut.
+                </div>
+                <div id="exp-summary" class="explanation-box"></div>
+            </div>
+
+            <button id="submitBtn" class="btn-submit">✅ Check Answers & Show Explanations</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ĐÁP ÁN CHÍNH XÁC
+    const CORRECT_MATCH = { 14: "E", 15: "I", 16: "A", 17: "G", 18: "C", 19: "F" };
+    const CORRECT_SET1 = new Set(["A", "E"]);
+    const CORRECT_SET2 = new Set(["B", "D"]);
+    const CORRECT_SUM = { 24: "sheltered", 25: "penguins", 26: "permit" };
+
+    let submitted = false;
+
+    function enforceMaxTwo(setClass, warningId) {
+        const checkboxes = document.querySelectorAll(`.mc-check[data-set="${setClass}"]`);
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', function() {
+                const checked = Array.from(checkboxes).filter(ch => ch.checked);
+                if (checked.length > 2) {
+                    this.checked = false;
+                    document.getElementById(warningId).innerText = "You can select maximum TWO options.";
+                } else {
+                    document.getElementById(warningId).innerText = "";
+                }
+            });
+        });
+    }
+
+    function getSelectedSet(setClass) {
+        const checkboxes = document.querySelectorAll(`.mc-check[data-set="${setClass}"]:checked`);
+        return Array.from(checkboxes).map(cb => cb.value);
+    }
+
+    function collectAnswers() {
+        let answers = {};
+        for (let i = 14; i <= 19; i++) {
+            const select = document.querySelector(`.match-select[data-q="${i}"]`);
+            answers[`q${i}`] = select ? select.value : "";
+        }
+        answers.q20_21 = getSelectedSet("set1");
+        answers.q22_23 = getSelectedSet("set2");
+        answers.q24 = document.getElementById("inp-24")?.value.trim().toLowerCase() || "";
+        answers.q25 = document.getElementById("inp-25")?.value.trim().toLowerCase() || "";
+        answers.q26 = document.getElementById("inp-26")?.value.trim().toLowerCase() || "";
+        return answers;
+    }
+
+    function getDetailedMatchExp(qNum, user, correct) {
+        const explanations = {
+            14: "Đoạn E: '... food, tools, clothing and other personal items that were not precious enough to be taken home on the return voyages.' → Các nhà thám hiểm để lại đồ vì chúng không đủ giá trị để mang về.",
+            15: "Đoạn I: '... the trust has partnered with Google to offer Street View walkthroughs ... available via Google Earth or through the NZAHT's website.' → Cách xem túp lều mà không cần đến Nam Cực.",
+            16: "Đoạn A: Scott mô tả túp lều là 'most comfortable dwelling place imaginable' → Ông ấy rất thích sống trong đó.",
+            17: "Đoạn G: '... its members have been interviewed for numerous television documentaries and radio reports.' → Dự án nhận được sự chú ý từ truyền thông.",
+            18: "Đoạn C: '... we were in great danger of losing them' → Lý do Trust bắt đầu bảo tồn vì các túp lều có nguy cơ bị mất.",
+            19: "Đoạn F: 'Treatment of paper items often involved washing to remove harmful acids and salts and to help reinforce the fibres...' → Mô tả quy trình bảo quản giấy."
+        };
+        const status = (user === correct) ? "✅ Đúng" : "❌ Sai";
+        return `<strong>${status}</strong><br>➤ Bạn chọn: ${user || "(chưa chọn)"} | Đáp án đúng: ${correct}<br><br>📖 <strong>Giải thích:</strong> ${explanations[qNum]}<br><br>🔍 <strong>Vị trí:</strong> Đoạn ${correct}`;
+    }
+
+    function getDetailedMCExp(selected, correctSet, desc, refs) {
+        const correctLetters = Array.from(correctSet).sort().join(", ");
+        const selectedStr = selected.length ? selected.sort().join(", ") : "(chưa chọn)";
+        let points = 0;
+        selected.forEach(v => { if (correctSet.has(v)) points++; });
+        const status = `${points}/${correctSet.size} đúng`;
+        return `<strong>${status}</strong><br>➤ Lựa chọn của bạn: ${selectedStr}<br>➤ Đáp án đúng: ${correctLetters}<br><br>📖 <strong>Giải thích chi tiết:</strong> ${desc}<br><br>🔍 <strong>Chứng cứ:</strong> ${refs}`;
+    }
+
+    function getDetailedSumExp(qNum, user, correct) {
+        const details = {
+            24: "Đoạn H: 'Compared with the hut sites on Ross Island, which are relatively sheltered...' → Từ 'sheltered' (được che chắn).",
+            25: "Đoạn H: '... world's biggest colony of Adélie penguins' → 'penguins' (chim cánh cụt).",
+            26: "Đoạn I: '... you'll need a permit to visit any of these huts...' → 'permit' (giấy phép)."
+        };
+        const status = (user === correct) ? "✅ Đúng" : "❌ Sai";
+        return `<strong>${status}</strong><br>➤ Bạn điền: "${user || 'bỏ trống'}" | Đáp án: "${correct}"<br><br>📖 <strong>Giải thích:</strong> ${details[qNum]}`;
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const user = collectAnswers();
+        let totalScore = 0;
+
+        // 14-19
+        for (let i = 14; i <= 19; i++) {
+            const userAns = user[`q${i}`];
+            const correct = CORRECT_MATCH[i];
+            const isCorrect = (userAns === correct);
+            if (isCorrect) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getDetailedMatchExp(i, userAns, correct);
+                expDiv.classList.add("show");
+            }
+        }
+
+        // 20-21
+        const sel1 = user.q20_21;
+        let p1 = 0;
+        sel1.forEach(v => { if (CORRECT_SET1.has(v)) p1++; });
+        totalScore += p1;
+        const exp1 = document.getElementById("exp-mc1");
+        if (exp1) {
+            exp1.innerHTML = getDetailedMCExp(sel1, CORRECT_SET1,
+                "Đội của Scott đã thực hiện: (A) thu thập mẫu sinh vật biển – bằng chứng: 'Edward Nelson preserved marine specimens' (đoạn B); (E) vẽ tranh thực vật/động vật – bằng chứng: 'Edward Wilson made his enduring biological and botanical illustrations' (đoạn B).",
+                "Đoạn B: câu về Edward Wilson và Edward Nelson.");
+            exp1.classList.add("show");
+        }
+
+        // 22-23
+        const sel2 = user.q22_23;
+        let p2 = 0;
+        sel2.forEach(v => { if (CORRECT_SET2.has(v)) p2++; });
+        totalScore += p2;
+        const exp2 = document.getElementById("exp-mc2");
+        if (exp2) {
+            exp2.innerHTML = getDetailedMCExp(sel2, CORRECT_SET2,
+                "Nhân viên bảo tồn: (B) Họ ở Nam Cực hàng tháng – 'spending a whole summer on-site' (đoạn D); (D) Họ phục hồi cả nội thất lẫn tòa nhà – 'artefacts temporarily removed' và 'repaired walls, floors and roof' (đoạn B).",
+                "Đoạn D và đoạn B.");
+            exp2.classList.add("show");
+        }
+
+        // 24-26 summary
+        let sumHtml = `<strong>📋 Kết quả câu 24–26 (Summary)</strong><br>`;
+        let sumPoints = 0;
+        for (let i = 24; i <= 26; i++) {
+            const userAns = user[`q${i}`];
+            const correct = CORRECT_SUM[i];
+            const ok = (userAns === correct);
+            if (ok) sumPoints++;
+            sumHtml += `<p><strong>${i}.</strong> Bạn: "${userAns || 'bỏ trống'}" → ${ok ? '✓ Đúng' : '✗ Sai (đáp án: '+correct+')'}</p>`;
+            if (i === 24) sumHtml += `<div class="word-detail"><strong>📖 'sheltered'</strong> — Đoạn H: 'relatively sheltered'</div>`;
+            if (i === 25) sumHtml += `<div class="word-detail"><strong>📖 'penguins'</strong> — Đoạn H: 'colony of Adélie penguins'</div>`;
+            if (i === 26) sumHtml += `<div class="word-detail"><strong>📖 'permit'</strong> — Đoạn I: 'need a permit'</div>`;
+        }
+        totalScore += sumPoints;
+        const summaryExp = document.getElementById("exp-summary");
+        if (summaryExp) {
+            summaryExp.innerHTML = sumHtml;
+            summaryExp.classList.add("show");
+        }
+
+        document.getElementById("scoreDisplay").innerText = `${totalScore} / 13`;
+        // Disable all inputs
+        document.querySelectorAll('.match-select, .mc-check, .summary-gap input, #submitBtn').forEach(el => el.disabled = true);
+        submitted = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        for (let i = 14; i <= 19; i++) {
+            const select = document.querySelector(`.match-select[data-q="${i}"]`);
+            if (select) select.value = "";
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) expDiv.classList.remove("show");
+        }
+        document.querySelectorAll('.mc-check').forEach(cb => { cb.checked = false; cb.disabled = false; });
+        document.getElementById("warning-mc1").innerText = "";
+        document.getElementById("warning-mc2").innerText = "";
+        for (let i = 24; i <= 26; i++) {
+            const inp = document.getElementById(`inp-${i}`);
+            if (inp) inp.value = "";
+        }
+        const summaryExp = document.getElementById("exp-summary");
+        if (summaryExp) summaryExp.classList.remove("show");
+        const exp1 = document.getElementById("exp-mc1");
+        if (exp1) exp1.classList.remove("show");
+        const exp2 = document.getElementById("exp-mc2");
+        if (exp2) exp2.classList.remove("show");
+        document.querySelectorAll('.match-select, .mc-check, .summary-gap input, #submitBtn').forEach(el => el.disabled = false);
+        document.getElementById("scoreDisplay").innerText = "0 / 13";
+    }
+
+    enforceMaxTwo("set1", "warning-mc1");
+    enforceMaxTwo("set2", "warning-mc2");
+
+    document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz);
+    document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz);
+</script>
+</body>
+</html>
